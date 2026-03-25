@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HackFest 2025 - Leaderboard</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: white;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .title {
+            font-size: 3rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+            background: linear-gradient(45deg, #ffd700, #ff6b6b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            opacity: 0.9;
+        }
+
+        .timer {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 15px 30px;
+            border-radius: 25px;
+            display: inline-block;
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .controls {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .search-box, .filter-select {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 25px;
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            font-size: 16px;
+            backdrop-filter: blur(10px);
+        }
+
+        .search-box {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .search-box::placeholder {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .filter-select {
+            background: rgba(255, 255, 255, 0.2);
+            cursor: pointer;
+        }
+
+        .filter-select option {
+            background: #333;
+            color: white;
+        }
+
+        .leaderboard {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .team-card {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 25px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: transform 0.3s ease;
+        }
+
+        .team-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .team-card.top-three {
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.2), rgba(255, 107, 107, 0.2));
+            border: 2px solid rgba(255, 215, 0, 0.5);
+        }
+
+        .team-header {
+            display: flex;
+            justify-content: between;
+            align-items: center;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .team-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            flex: 1;
+        }
+
+        .rank-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        .rank-1 { background: linear-gradient(45deg, #ffd700, #ffa500); }
+        .rank-2 { background: linear-gradient(45deg, #c0c0c0, #a0a0a0); }
+        .rank-3 { background: linear-gradient(45deg, #cd7f32, #b8860b); }
+        .rank-other { background: rgba(255, 255, 255, 0.3); }
+
+        .team-details h3 {
+            font-size: 1.4rem;
+            margin-bottom: 5px;
+        }
+
+        .project-name {
+            font-size: 1rem;
+            opacity: 0.8;
+        }
+
+        .score {
+            text-align: right;
+            flex-shrink: 0;
+        }
+
+        .score-value {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .trend {
+            font-size: 0.9rem;
+        }
+
+        .trend-up { color: #4ade80; }
+        .trend-down { color: #f87171; }
+        .trend-stable { color: #94a3b8; }
+
+        .team-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        .meta-left {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .category-tag {
+            background: rgba(139, 69, 19, 0.6);
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+        }
+
+        .members {
+            margin-top: 10px;
+            font-size: 0.9rem;
+            opacity: 0.7;
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        .no-results-icon {
+            font-size: 4rem;
+            margin-bottom: 20px;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 50px;
+            opacity: 0.7;
+        }
+
+        @media (max-width: 768px) {
+            .title {
+                font-size: 2rem;
+            }
+            
+            .team-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .score {
+                text-align: left;
+            }
+            
+            .controls {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1 class="title">AURA CODING 2025</h1>
+            <p class="subtitle">Virtual Hackathon Leaderboard</p>
+            <div class="timer" id="timer">08:00:00 remaining</div>
+        </div>
+
+        <!-- Controls -->
+        <div class="controls">
+            <input type="text" class="search-box" id="searchBox" placeholder="Search teams, projects, or members...">
+            <select class="filter-select" id="categoryFilter">
+                <option value="all">All Categories</option>
+                <option value="AI/ML">AI/ML</option>
+                <option value="Web Dev">Web Dev</option>
+                <option value="Mobile">Mobile</option>
+                <option value="Data Science">Data Science</option>
+                <option value="Blockchain">Blockchain</option>
+                <option value="Security">Security</option>
+                <option value="Cloud">Cloud</option>
+            </select>
+        </div>
+
+        <!-- Leaderboard -->
+        <div class="leaderboard" id="leaderboard">
+            <!-- Team 1 -->
+            <div class="team-card top-three" data-category="AI/ML" data-search="code crusaders smart city traffic optimizer alice chen bob wilson charlie davis">
+                <div class="team-header">
+                    <div class="team-info">
+                        <div class="rank-icon rank-1">🏆</div>
+                        <div class="team-details">
+                            <h3>Code Crusaders</h3>
+                            <div class="project-name">Smart City Traffic Optimizer</div>
+                        </div>
+                    </div>
+                    <div class="score">
+                        <div class="score-value">485</div>
+                        <div class="trend trend-up">↗ up</div>
+                    </div>
+                </div>
+                <div class="team-meta">
+                    <div class="meta-left">
+                        <span>👥 3 members</span>
+                        <div class="category-tag">AI/ML</div>
+                    </div>
+                    <span>Last update: 2 hours ago</span>
+                </div>
+                <div class="members">Team: Alice Chen, Bob Wilson, Charlie Davis</div>
+            </div>
+
+            <!-- Team 2 -->
+            <div class="team-card top-three" data-category="Web Dev" data-search="binary builders ecotrack carbon footprint monitor diana park eva rodriguez frank kim">
+                <div class="team-header">
+                    <div class="team-info">
+                        <div class="rank-icon rank-2">🥈</div>
+                        <div class="team-details">
+                            <h3>Binary Builders</h3>
+                            <div class="project-name">EcoTrack - Carbon Footprint Monitor</div>
+                        </div>
+                    </div>
+                    <div class="score">
+                        <div class="score-value">472</div>
+                        <div class="trend trend-up">↗ up</div>
+                    </div>
+                </div>
+                <div class="team-meta">
+                    <div class="meta-left">
+                        <span>👥 3 members</span>
+                        <div class="category-tag">Web Dev</div>
+                    </div>
+                    <span>Last update: 30 minutes ago</span>
+                </div>
+                <div class="members">Team: Diana Park, Eva Rodriguez, Frank Kim</div>
+            </div>
+
+            <!-- Team 3 -->
+            <div class="team-card top-three" data-category="Mobile" data-search="pixel pirates mindfulme mental health app grace liu henry zhang iris johnson">
+                <div class="team-header">
+                    <div class="team-info">
+                        <div class="rank-icon rank-3">🥉</div>
+                        <div class="team-details">
+                            <h3>Pixel Pirates</h3>
+                            <div class="project-name">MindfulMe - Mental Health App</div>
+                        </div>
+                    </div>
+                    <div class="score">
+                        <div class="score-value">461</div>
+                        <div class="trend trend-stable">→ stable</div>
+                    </div>
+                </div>
+                <div class="team-meta">
+                    <div class="meta-left">
+                        <span>👥 3 members</span>
+                        <div class="category-tag">Mobile</div>
+                    </div>
+                    <span>Last update: 1 hour ago</span>
+                </div>
+                <div class="members">Team: Grace Liu, Henry Zhang, Iris Johnson</div>
+            </div>
+
+            <!-- Team 4 -->
+            <div class="team-card" data-category="Data Science" data-search="data dynamos predictaweather pro jack smith kate brown">
+                <div class="team-header">
+                    <div class="team-info">
+                        <div class="rank-icon rank-other">4</div>
+                        <div class="team-details">
+                            <h3>Data Dynamos</h3>
+                            <div class="project-name">PredictaWeather Pro</div>
+                        </div>
+                    </div>
+                    <div class="score">
+                        <div class="score-value">448</div>
+                        <div class="trend trend-down">↘ down</div>
+                    </div>
+                </div>
+                <div class="team-meta">
+                    <div class="meta-left">
+                        <span>👥 2 members</span>
+                        <div class="category-tag">Data Science</div>
+                    </div>
+                    <span>Last update: 4 hours ago</span>
+                </div>
+                <div class="members">Team: Jack Smith, Kate Brown</div>
+            </div>
+
+            <!-- Team 5 -->
+            <div class="team-card" data-category="Blockchain" data-search="quantum quokkas securevote decentralized voting liam oconnor maya patel noah anderson olivia taylor">
+                <div class="team-header">
+                    <div class="team-info">
+                        <div class="rank-icon rank-other">5</div>
+                        <div class="team-details">
+                            <h3>Quantum Quokkas</h3>
+                            <div class="project-name">SecureVote - Decentralized Voting</div>
+                        </div>
+                    </div>
+                    <div class="score">
+                        <div class="score-value">435</div>
+                        <div class="trend trend-up">↗ up</div>
+                    </div>
+                </div>
+                <div class="team-meta">
+                    <div class="meta-left">
+                        <span>👥 4 members</span>
+                        <div class="category-tag">Blockchain</div>
+                    </div>
+                    <span>Last update: 3 hours ago</span>
+                </div>
+                <div class="members">Team: Liam O'Connor, Maya Patel, Noah Anderson, Olivia Taylor</div>
+            </div>
+
+            <!-- Team 6 -->
+            <div class="team-card" data-category="Security" data-search="cyber samurais shieldnet network protection paul martinez quinn davis">
+                <div class="team-header">
+                    <div class="team-info">
+                        <div class="rank-icon rank-other">6</div>
+                        <div class="team-details">
+                            <h3>Cyber Samurais</h3>
+                            <div class="project-name">ShieldNet - Network Protection</div>
+                        </div>
+                    </div>
+                    <div class="score">
+                        <div class="score-value">421</div>
+                        <div class="trend trend-stable">→ stable</div>
+                    </div>
+                </div>
+                <div class="team-meta">
+                    <div class="meta-left">
+                        <span>👥 2 members</span>
+                        <div class="category-tag">Security</div>
+                    </div>
+                    <span>Last update: 5 hours ago</span>
+                </div>
+                <div class="members">Team: Paul Martinez, Quinn Davis</div>
+            </div>
+
+            <!-- Team 7 -->
+            <div class="team-card" data-category="AI/ML" data-search="neural ninjas visionai medical diagnosis rachel green sam wilson tina chen">
+                <div class="team-header">
+                    <div class="team-info">
+                        <div class="rank-icon rank-other">7</div>
+                        <div class="team-details">
+                            <h3>Neural Ninjas</h3>
+                            <div class="project-name">VisionAI - Medical Diagnosis</div>
+                        </div>
+                    </div>
+                    <div class="score">
+                        <div class="score-value">408</div>
+                        <div class="trend trend-up">↗ up</div>
+                    </div>
+                </div>
+                <div class="team-meta">
+                    <div class="meta-left">
+                        <span>👥 3 members</span>
+                        <div class="category-tag">AI/ML</div>
+                    </div>
+                    <span>Last update: 1 hour ago</span>
+                </div>
+                <div class="members">Team: Rachel Green, Sam Wilson, Tina Chen</div>
+            </div>
+
+            <!-- Team 8 -->
+            <div class="team-card" data-category="Cloud" data-search="cloud climbers autoscale dynamic infrastructure uma sharma victor lopez">
+                <div class="team-header">
+                    <div class="team-info">
+                        <div class="rank-icon rank-other">8</div>
+                        <div class="team-details">
+                            <h3>Cloud Climbers</h3>
+                            <div class="project-name">AutoScale - Dynamic Infrastructure</div>
+                        </div>
+                    </div>
+                    <div class="score">
+                        <div class="score-value">392</div>
+                        <div class="trend trend-stable">→ stable</div>
+                    </div>
+                </div>
+                <div class="team-meta">
+                    <div class="meta-left">
+                        <span>👥 2 members</span>
+                        <div class="category-tag">Cloud</div>
+                    </div>
+                    <span>Last update: 6 hours ago</span>
+                </div>
+                <div class="members">Team: Uma Sharma, Victor Lopez</div>
+            </div>
+        </div>
+
+        <!-- No Results Message -->
+        <div class="no-results" id="noResults" style="display: none;">
+            <div class="no-results-icon">🔍</div>
+            <h3>No teams found</h3>
+            <p>Try adjusting your search or filter criteria</p>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <p>Live updates every 30 seconds • 8 teams competing</p>
+        </div>
+    </div>
+
+    <script>
+        // Timer functionality
+        function updateTimer() {
+            const now = new Date();
+            const hackathonEnd = new Date(now.getTime() + 8 * 60 * 60 * 1000); // 8 hours from now
+            const diff = hackathonEnd - now;
+            
+            const hours = Math.floor(diff / (1000 * 60 * 60));
+            const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+            
+            const timeString = `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')} remaining`;
+            document.getElementById('timer').textContent = timeString;
+        }
+
+        // Update timer every second
+        setInterval(updateTimer, 1000);
+        updateTimer();
+
+        // Search and filter functionality
+        const searchBox = document.getElementById('searchBox');
+        const categoryFilter = document.getElementById('categoryFilter');
+        const leaderboard = document.getElementById('leaderboard');
+        const noResults = document.getElementById('noResults');
+
+        function filterTeams() {
+            const searchTerm = searchBox.value.toLowerCase();
+            const selectedCategory = categoryFilter.value;
+            const teamCards = leaderboard.querySelectorAll('.team-card');
+            let visibleCount = 0;
+
+            teamCards.forEach(card => {
+                const category = card.getAttribute('data-category');
+                const searchData = card.getAttribute('data-search');
+                
+                const matchesCategory = selectedCategory === 'all' || category === selectedCategory;
+                const matchesSearch = searchTerm === '' || searchData.includes(searchTerm);
+                
+                if (matchesCategory && matchesSearch) {
+                    card.style.display = 'block';
+                    visibleCount++;
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+
+            // Show/hide no results message
+            if (visibleCount === 0) {
+                noResults.style.display = 'block';
+                leaderboard.style.display = 'none';
+            } else {
+                noResults.style.display = 'none';
+                leaderboard.style.display = 'flex';
+            }
+        }
+
+        searchBox.addEventListener('input', filterTeams);
+        categoryFilter.addEventListener('change', filterTeams);
+    </script>
+</body>
+</html>

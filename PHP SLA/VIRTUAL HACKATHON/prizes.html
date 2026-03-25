@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hackathon Prizes - Win Big!</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 50%, #667eea 100%);
+            color: white;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Prizes Section */
+        .prizes-section {
+            padding: 5rem 0;
+            position: relative;
+        }
+
+        .prizes-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r="1" fill="rgba(255,255,255,0.1)"/></pattern></defs><rect width="100" height="100" fill="url(%23dots)"/></svg>');
+            animation: drift 30s ease-in-out infinite;
+        }
+
+        @keyframes drift {
+            0%, 100% { transform: translateX(0px); }
+            50% { transform: translateX(50px); }
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4, #45b7d1, #f9ca24);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            position: relative;
+            z-index: 2;
+            animation: titleGlow 3s ease-in-out infinite alternate;
+        }
+
+        @keyframes titleGlow {
+            from { filter: drop-shadow(0 0 20px rgba(255, 107, 107, 0.5)); }
+            to { filter: drop-shadow(0 0 30px rgba(78, 205, 196, 0.8)); }
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 1.3rem;
+            margin-bottom: 4rem;
+            opacity: 0.9;
+            position: relative;
+            z-index: 2;
+        }
+
+        .total-prize {
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .prize-amount {
+            font-size: 4rem;
+            font-weight: bold;
+            background: linear-gradient(45deg, #f9ca24, #f0932b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            display: block;
+            animation: bounce 2s ease-in-out infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+
+        .prize-label {
+            font-size: 1.2rem;
+            opacity: 0.8;
+            margin-top: 0.5rem;
+        }
+
+        /* Prize Cards Grid */
+        .prizes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2.5rem;
+            margin-bottom: 4rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .prize-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(15px);
+            border-radius: 25px;
+            padding: 2.5rem;
+            text-align: center;
+            position: relative;
+            transition: all 0.4s ease;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            overflow: hidden;
+        }
+
+        .prize-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: conic-gradient(from 0deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            animation: rotate 4s linear infinite;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .prize-card:hover::before {
+            opacity: 1;
+        }
+
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .prize-card:hover {
+            transform: translateY(-15px) scale(1.02);
+            background: rgba(255, 255, 255, 0.15);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+            border-color: rgba(255, 255, 255, 0.3);
+        }
+
+        .prize-rank {
+            position: absolute;
+            top: -10px;
+            right: 20px;
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+            color: white;
+            padding: 0.5rem 1.5rem;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.9rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .first-place .prize-rank {
+            background: linear-gradient(45deg, #f9ca24, #f0932b);
+        }
+
+        .second-place .prize-rank {
+            background: linear-gradient(45deg, #c7ecee, #778beb);
+        }
+
+        .third-place .prize-rank {
+            background: linear-gradient(45deg, #fab1a0, #e17055);
+        }
+
+        .prize-icon {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+            display: block;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .first-place .prize-icon {
+            animation-delay: 0s;
+        }
+
+        .second-place .prize-icon {
+            animation-delay: 1s;
+        }
+
+        .third-place .prize-icon {
+            animation-delay: 2s;
+        }
+
+        .prize-title {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            position: relative;
+            z-index: 1;
+        }
+
+        .first-place .prize-title {
+            background: linear-gradient(45deg, #f9ca24, #f0932b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .prize-value {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 1.5rem;
+            color: #f9ca24;
+            text-shadow: 0 0 20px rgba(249, 202, 36, 0.5);
+            position: relative;
+            z-index: 1;
+        }
+
+        .prize-details {
+            list-style: none;
+            text-align: left;
+            margin-bottom: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .prize-details li {
+            padding: 0.5rem 0;
+            position: relative;
+            padding-left: 2rem;
+            opacity: 0.9;
+            transition: all 0.3s ease;
+        }
+
+        .prize-details li:hover {
+            opacity: 1;
+            transform: translateX(5px);
+        }
+
+        .prize-details li::before {
+            content: '✨';
+            position: absolute;
+            left: 0;
+            top: 0.5rem;
+            animation: sparkle 2s ease-in-out infinite;
+        }
+
+        @keyframes sparkle {
+            0%, 100% { transform: scale(1) rotate(0deg); }
+            50% { transform: scale(1.2) rotate(180deg); }
+        }
+
+        /* Special Categories */
+        .special-prizes {
+            margin-top: 4rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .special-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            background: linear-gradient(45deg, #a8e6cf, #7fcdcd);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .special-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .special-card {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.05));
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .special-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .special-card:hover::after {
+            left: 100%;
+        }
+
+        .special-card:hover {
+            transform: translateY(-5px);
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0.1));
+        }
+
+        .special-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .special-name {
+            font-size: 1.3rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            color: #4ecdc4;
+        }
+
+        .special-value {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #f9ca24;
+        }
+
+        /* Sponsor Section */
+        .sponsors {
+            margin-top: 4rem;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .sponsor-title {
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            opacity: 0.8;
+        }
+
+        .sponsor-logos {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .sponsor-logo {
+            width: 120px;
+            height: 60px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .sponsor-logo:hover {
+            transform: scale(1.1);
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        /* Floating Elements */
+        .floating-prizes {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .floating-coin {
+            position: absolute;
+            font-size: 2rem;
+            animation: floatCoin 20s infinite linear;
+            opacity: 0.3;
+        }
+
+        .floating-coin:nth-child(1) {
+            left: 5%;
+            animation-delay: 0s;
+        }
+
+        .floating-coin:nth-child(2) {
+            left: 25%;
+            animation-delay: 5s;
+        }
+
+        .floating-coin:nth-child(3) {
+            left: 45%;
+            animation-delay: 10s;
+        }
+
+        .floating-coin:nth-child(4) {
+            left: 65%;
+            animation-delay: 15s;
+        }
+
+        .floating-coin:nth-child(5) {
+            left: 85%;
+            animation-delay: 20s;
+        }
+
+        @keyframes floatCoin {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.3;
+            }
+            90% {
+                opacity: 0.3;
+            }
+            100% {
+                transform: translateY(-100px) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .section-title {
+                font-size: 2.5rem;
+            }
+
+            .prize-amount {
+                font-size: 3rem;
+            }
+
+            .prizes-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .prize-card {
+                padding: 2rem;
+            }
+
+            .special-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .sponsor-logos {
+                gap: 2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .prize-amount {
+                font-size: 2.5rem;
+            }
+
+            .prize-card {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="floating-prizes">
+        <div class="floating-coin">💰</div>
+        <div class="floating-coin">🏆</div>
+        <div class="floating-coin">💎</div>
+        <div class="floating-coin">🎖️</div>
+        <div class="floating-coin">💳</div>
+    </div>
+
+    <section class="prizes-section">
+        <div class="container">
+            <h2 class="section-title">Amazing Prizes</h2>
+            <p class="section-subtitle">Compete for incredible rewards and recognition in our virtual hackathon!</p>
+
+            <div class="total-prize">
+                <span class="prize-amount">$75,000</span>
+                <p class="prize-label">Total Prize Pool</p>
+            </div>
+
+            <div class="prizes-grid">
+                <!-- First Place -->
+                <div class="prize-card first-place">
+                    <div class="prize-rank">1st Place</div>
+                    <span class="prize-icon">🏆</span>
+                    <h3 class="prize-title">Grand Champion</h3>
+                    <div class="prize-value">$25,000</div>
+                    <ul class="prize-details">
+                        <li>Cash Prize: $20,000</li>
+                        <li>Latest MacBook Pro M3</li>
+                        <li>1-Year GitHub Pro Subscription</li>
+                        <li>Mentorship Program Access</li>
+                        <li>Job Interview Opportunities</li>
+                        <li>Featured on our Hall of Fame</li>
+                    </ul>
+                </div>
+
+                <!-- Second Place -->
+                <div class="prize-card second-place">
+                    <div class="prize-rank">2nd Place</div>
+                    <span class="prize-icon">🥈</span>
+                    <h3 class="prize-title">Silver Winner</h3>
+                    <div class="prize-value">$15,000</div>
+                    <ul class="prize-details">
+                        <li>Cash Prize: $12,000</li>
+                        <li>iPad Pro with Apple Pencil</li>
+                        <li>6-Month GitHub Pro Subscription</li>
+                        <li>Tech Conference Tickets</li>
+                        <li>Networking Event Access</li>
+                        <li>Winner Certificate</li>
+                    </ul>
+                </div>
+
+                <!-- Third Place -->
+                <div class="prize-card third-place">
+                    <div class="prize-rank">3rd Place</div>
+                    <span class="prize-icon">🥉</span>
+                    <h3 class="prize-title">Bronze Winner</h3>
+                    <div class="prize-value">$8,000</div>
+                    <ul class="prize-details">
+                        <li>Cash Prize: $6,000</li>
+                        <li>Gaming Laptop</li>
+                        <li>3-Month GitHub Pro Subscription</li>
+                        <li>Online Course Vouchers</li>
+                        <li>Tech Swag Package</li>
+                        <li>Recognition Badge</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Special Category Prizes -->
+            <div class="special-prizes">
+                <h3 class="special-title">Special Category Awards</h3>
+                <div class="special-grid">
+                    <div class="special-card">
+                        <span class="special-icon">🌟</span>
+                        <div class="special-name">Best Innovation</div>
+                        <div class="special-value">$5,000</div>
+                    </div>
+                    <div class="special-card">
+                        <span class="special-icon">🎨</span>
+                        <div class="special-name">Best Design</div>
+                        <div class="special-value">$3,000</div>
+                    </div>
+                    <div class="special-card">
+                        <span class="special-icon">🚀</span>
+                        <div class="special-name">Most Creative</div>
+                        <div class="special-value">$3,000</div>
+                    </div>
+                    <div class="special-card">
+                        <span class="special-icon">🌍</span>
+                        <div class="special-name">Social Impact</div>
+                        <div class="special-value">$4,000</div>
+                    </div>
+                    <div class="special-card">
+                        <span class="special-icon">⚡</span>
+                        <div class="special-name">Best Performance</div>
+                        <div class="special-value">$2,500</div>
+                    </div>
+                    <div class="special-card">
+                        <span class="special-icon">👥</span>
+                        <div class="special-name">People's Choice</div>
+                        <div class="special-value">$2,000</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sponsors -->
+            <div class="sponsors">
+                <h3 class="sponsor-title">Powered by our Amazing Sponsors</h3>
+                <div class="sponsor-logos">
+                    <div class="sponsor-logo">TechCorp</div>
+                    <div class="sponsor-logo">DevTools</div>
+                    <div class="sponsor-logo">CloudBase</div>
+                    <div class="sponsor-logo">CodeLab</div>
+                    <div class="sponsor-logo">InnoTech</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Animate prize values on scroll
+        const observerOptions = {
+            threshold: 0.3,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    // Animate prize cards
+                    const prizeCards = entry.target.querySelectorAll('.prize-card, .special-card');
+                    prizeCards.forEach((card, index) => {
+                        setTimeout(() => {
+                            card.style.opacity = '0';
+                            card.style.transform = 'translateY(50px)';
+                            card.style.transition = 'all 0.6s ease';
+                            
+                            setTimeout(() => {
+                                card.style.opacity = '1';
+                                card.style.transform = 'translateY(0)';
+                            }, 100);
+                        }, index * 200);
+                    });
+
+                    // Animate total prize amount
+                    const prizeAmount = entry.target.querySelector('.prize-amount');
+                    if (prizeAmount) {
+                        const finalValue = 75000;
+                        let currentValue = 0;
+                        const increment = finalValue / 100;
+                        
+                        const updateCounter = () => {
+                            if (currentValue < finalValue) {
+                                currentValue += increment;
+                                prizeAmount.textContent = '$' + Math.floor(currentValue).toLocaleString();
+                                requestAnimationFrame(updateCounter);
+                            } else {
+                                prizeAmount.textContent = '$75,000';
+                            }
+                        };
+                        
+                        setTimeout(updateCounter, 500);
+                    }
+
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        const prizesSection = document.querySelector('.prizes-section');
+        if (prizesSection) {
+            observer.observe(prizesSection);
+        }
+
+        // Add sparkle effect on hover
+        document.querySelectorAll('.prize-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.animation = 'none';
+                setTimeout(() => {
+                    this.style.animation = '';
+                }, 100);
+            });
+        });
+
+        // Random floating coins
+        function createFloatingCoin() {
+            const coin = document.createElement('div');
+            coin.className = 'floating-coin';
+            coin.textContent = ['💰', '🏆', '💎', '🎯', '⭐'][Math.floor(Math.random() * 5)];
+            coin.style.left = Math.random() * 100 + '%';
+            coin.style.animationDuration = (Math.random() * 10 + 15) + 's';
+            coin.style.fontSize = (Math.random() * 1 + 1.5) + 'rem';
+            
+            document.querySelector('.floating-prizes').appendChild(coin);
+            
+            setTimeout(() => {
+                coin.remove();
+            }, 25000);
+        }
+
+        // Create floating coins periodically
+        setInterval(createFloatingCoin, 3000);
+    </script>
+</body>
+</html>

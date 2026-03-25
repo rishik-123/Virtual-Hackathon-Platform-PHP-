@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HackFest 2025 - Problem Statements</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: white;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 50px;
+            padding-top: 20px;
+        }
+
+        .title {
+            font-size: 3rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+            background: linear-gradient(45deg, #ffd700, #ff6b6b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .subtitle {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            opacity: 0.9;
+        }
+
+        .description {
+            font-size: 1.1rem;
+            opacity: 0.8;
+            max-width: 800px;
+            margin: 0 auto 30px;
+        }
+
+        .timer {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 15px 30px;
+            border-radius: 25px;
+            display: inline-block;
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin-bottom: 20px;
+            backdrop-filter: blur(10px);
+        }
+
+        .nav-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            padding: 12px 25px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 25px;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+            backdrop-filter: blur(10px);
+        }
+
+        .tab-btn:hover, .tab-btn.active {
+            background: rgba(255, 255, 255, 0.2);
+            border-color: rgba(255, 255, 255, 0.5);
+            transform: translateY(-2px);
+        }
+
+        .problems-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        .problem-card {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 30px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .problem-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .problem-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(45deg, #ffd700, #ff6b6b);
+        }
+
+        .category-badge {
+            display: inline-block;
+            background: rgba(255, 107, 107, 0.3);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            margin-bottom: 15px;
+            border: 1px solid rgba(255, 107, 107, 0.5);
+        }
+
+        .problem-title {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: #ffd700;
+        }
+
+        .problem-description {
+            margin-bottom: 20px;
+            opacity: 0.9;
+            font-size: 1rem;
+        }
+
+        .problem-details {
+            margin-bottom: 20px;
+        }
+
+        .detail-section {
+            margin-bottom: 15px;
+        }
+
+        .detail-title {
+            font-weight: bold;
+            color: #ff6b6b;
+            margin-bottom: 5px;
+            font-size: 1rem;
+        }
+
+        .detail-content {
+            opacity: 0.8;
+            font-size: 0.95rem;
+        }
+
+        .tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 8px;
+        }
+
+        .tech-tag {
+            background: rgba(103, 126, 234, 0.3);
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            border: 1px solid rgba(103, 126, 234, 0.5);
+        }
+
+        .difficulty-level {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .difficulty-bars {
+            display: flex;
+            gap: 3px;
+        }
+
+        .difficulty-bar {
+            width: 20px;
+            height: 8px;
+            border-radius: 4px;
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .difficulty-bar.filled {
+            background: linear-gradient(45deg, #ffd700, #ff6b6b);
+        }
+
+        .problem-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .prize-amount {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #ffd700;
+        }
+
+        .choose-btn {
+            background: linear-gradient(45deg, #ff6b6b, #ffd700);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: transform 0.3s ease;
+        }
+
+        .choose-btn:hover {
+            transform: scale(1.05);
+        }
+
+        .rules-section {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .rules-title {
+            font-size: 2rem;
+            font-weight: bold;
+            margin-bottom: 20px;
+            color: #ffd700;
+            text-align: center;
+        }
+
+        .rules-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .rule-item {
+            background: rgba(0, 0, 0, 0.2);
+            padding: 20px;
+            border-radius: 15px;
+            border-left: 4px solid #ff6b6b;
+        }
+
+        .rule-item h4 {
+            color: #ffd700;
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+
+        .timeline {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+            backdrop-filter: blur(10px);
+        }
+
+        .timeline-title {
+            font-size: 2rem;
+            font-weight: bold;
+            margin-bottom: 30px;
+            color: #ffd700;
+            text-align: center;
+        }
+
+        .timeline-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            padding: 15px;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 10px;
+        }
+
+        .timeline-time {
+            background: #ff6b6b;
+            padding: 8px 15px;
+            border-radius: 15px;
+            font-weight: bold;
+            margin-right: 20px;
+            min-width: 120px;
+            text-align: center;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 30px 0;
+            opacity: 0.7;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .contact-info {
+            margin-top: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .title {
+                font-size: 2rem;
+            }
+            
+            .problems-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .nav-tabs {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .problem-footer {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .timeline-item {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .timeline-time {
+                margin-right: 0;
+                margin-bottom: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1 class="title">AURA CODING 2025</h1>
+            <p class="subtitle">Problem Statements & Challenges</p>
+            <p class="description">
+                Choose your challenge and build innovative solutions that can make a real impact. 
+                Each problem statement is designed to test your creativity, technical skills, and problem-solving abilities.
+            </p>
+            <div class="timer" id="timer">Registration ends in: 02:15:30</div>
+        </div>
+
+        <!-- Navigation Tabs -->
+        <div class="nav-tabs">
+            <button class="tab-btn active" onclick="showSection('problems')">Problem Statements</button>
+            <button class="tab-btn" onclick="showSection('rules')">Rules & Guidelines</button>
+            <button class="tab-btn" onclick="showSection('timeline')">Timeline</button>
+        </div>
+
+        <!-- Problems Section -->
+        <div id="problems-section">
+            <div class="problems-grid">
+                <!-- Problem 1: AI/ML -->
+                <div class="problem-card">
+                    <div class="category-badge">AI/ML</div>
+                    <h3 class="problem-title">Smart Healthcare Assistant</h3>
+                    <p class="problem-description">
+                        Develop an AI-powered healthcare assistant that can analyze symptoms, provide preliminary diagnosis, 
+                        and suggest appropriate medical care while ensuring data privacy and accuracy.
+                    </p>
+                    
+                    <div class="problem-details">
+                        <div class="detail-section">
+                            <div class="detail-title">🎯 Objective:</div>
+                            <div class="detail-content">Create an intelligent system that bridges the gap between patients and healthcare providers, making medical guidance more accessible.</div>
+                        </div>
+                        
+                        <div class="detail-section">
+                            <div class="detail-title">🔧 Suggested Tech Stack:</div>
+                            <div class="tech-stack">
+                                <span class="tech-tag">Python</span>
+                                <span class="tech-tag">TensorFlow</span>
+                                <span class="tech-tag">NLP</span>
+                                <span class="tech-tag">Flask/FastAPI</span>
+                                <span class="tech-tag">MongoDB</span>
+                            </div>
+                        </div>
+                        
+                        <div class="detail-section">
+                            <div class="detail-title">📊 Evaluation Criteria:</div>
+                            <div class="detail-content">Accuracy of predictions, user experience, data security, scalability, and innovation in approach.</div>
+                        </div>
+                    </div>
+                    
+                    <div class="difficulty-level">
+                        <span>Difficulty:</span>
+                        <div class="difficulty-bars">
+                            <div class="difficulty-bar filled"></div>
+                            <div class="difficulty-bar filled"></div>
+                            <div class="difficulty-bar filled"></div>
+                            <div class="difficulty-bar filled"></div>
+                            <div class="difficulty-bar"></div>
+                        </div>
+                        <span>Hard</span>
+                    </div>
+                    
+                    <div class="problem-footer">
+                        <div class="prize-amount">🏆 ₹5,000 Prize</div>
+                        <button class="choose-btn" onclick="chooseProblem('Smart Healthcare Assistant')">Choose This</button>
+                    </div>
+                </div>
+
+                <!-- Problem 2: Web Development -->
+                <div class="problem-card">
+                    <div class="category-badge">Web Development</div>
+                    <h3 class="problem-title">Sustainable Living Platform</h3>
+                    <p class="problem-description">
+                        Build a comprehensive web platform that helps individuals and communities track, reduce, and offset 
+                        their carbon footprint through gamification and social features.
+                    </p>
+                    
+                    <div class="problem-details">
+                        <div class="detail-section">
+                            <div class="detail-title">🎯 Objective:</div>
+                            <div class="detail-content">Create an engaging platform that motivates users to adopt sustainable practices through tracking, challenges, and community interaction.</div>
+                        </div>
+                        
+                        <div class="detail-section">
+                            <div class="detail-title">🔧 Suggested Tech Stack:</div>
+                            <div class="tech-stack">
+                                <span class="tech-tag">React/Vue</span>
+                                <span class="tech-tag">Node.js</span>
+                                <span class="tech-tag">PostgreSQL</span>
+                                <span class="tech-tag">Chart.js</span>
+                                <span class="tech-tag">APIs</span>
+                            </div>
+                        </div>
+                        
+                        <div class="detail-section">
+                            <div class="detail-title">📊 Evaluation Criteria:</div>
+                            <div class="detail-content">User engagement features, data visualization, responsive design, performance optimization, and environmental impact calculation accuracy.</div>
+                        </div>
+                    </div>
+                    
+                    <div class="difficulty-level">
+                        <span>Difficulty:</span>
+                        <div class="difficulty-bars">
+                            <div class="difficulty-bar filled"></div>
+                            <div class="difficulty-bar filled"></div>
+                            <div class="difficulty-bar filled"></div>
+                            <div class="difficulty-bar"></div>
+                            <div class="difficulty-bar"></div>
+                        </div>
+                        <span>Medium</span>
+                    </div>
+                    
+                    <div class="problem-footer">
+                        <div class="prize-amount">🏆 ₹3,500 Prize</div>
+                        <button class="choose-btn" onclick="chooseProblem('Sustainable Living Platform')">Choose This</button>
+                    </div>
+                </div>
+
+                <!-- Problem 3: Mobile Development -->
+                <div class="problem-card">
+                    <div class="category-badge">Mobile Development</div>
+                    <h3 class="problem-title">Emergency Response Network</h3>
+                    <p class="problem-description">
+                        Develop a mobile application that connects people in emergency situations with nearby volunteers, 
+                        emergency services, and resources using real-time location and communication features.
+                    </p>
+                    
+                    <div class="problem-details">
+                        <div class="detail-section">
+                            <div class="detail-title">🎯 Objective:</div>
+                            <div class="detail-content">Create a life-saving mobile app that provides immediate assistance during emergencies through community networking and quick response systems.</div>
+                        </div>
+                        
+                        <div class="detail-section">
+                            <div class="detail-title">🔧 Suggested Tech Stack:</div>
+                            <div class="tech-stack">
+                                <span class="tech-tag">React Native</span>
+                                <span class="tech-tag">Firebase</span>
+                                <span class="tech-tag">Google Maps API</span>
+                                <span class="tech-tag">WebRTC</span>
+                                <span class="tech-tag">Push Notifications</span>
+                            </div>
+                        </div>
+                        
+                        <div class="detail-section">
+                            <div class="detail-title">📊 Evaluation Criteria:</div>
+                            <div class="detail-content">Response time optimization, user interface design, reliability under stress, geolocation accuracy, and security implementation.</div>
+                        </div>
+                    </div>
+                    
+                    <div class="difficulty-level">
+                        <span>Difficulty:</span>
+                        <div class="difficulty-bars">
+                            <div class="difficulty-bar filled"></div>
+                            <div class="difficulty-bar filled"></div>
+                            <div class="difficulty-bar filled"></div>
+                            <div class="difficulty-bar filled"></div>
+                            <div class="difficulty-bar"></div>
+                        </div>
+                        <span>Hard</span>
+                    </div>
+                    
+                    <div class="problem-footer">
+                        <div class="prize-amount">🏆 ₹4,000 Prize</div>
+                        <button class="choose-btn" onclick="chooseProblem('Emergency Response Network')">Choose This</button>
+                    </div>
+                </div>
+
+                <!-- Problem 4: Blockchain -->
+                <div class="problem-card">
+                    <div class="category-badge">Blockchain</div>
+                    <h3 class="problem-title">Transparent Supply Chain</h3>
+                    <p class="problem-description">
+                        Create a blockchain-based solution that provides complete transparency in supply chains, 
+                        allowing consumers to track products from origin to shelf while ensuring data integrity.
+                    </p>
+                    
+                    <div class="problem-details">
+                        <div class="detail-section">
+                            <div class="detail-title">🎯 Objective:</div>
+                            <div class="detail-content">Build a decentralized system that eliminates supply chain opacity and builds consumer trust through immutable tracking records.</div>
+                        </div>
+                        
+                        <div class="detail-section">
+                            <div class="detail-title">🔧 Suggested Tech Stack:</div>
+                            <div class="tech-stack">
+                                <span class="tech-tag">Solidity</span>
+                                <span class="tech-tag">Ethereum/Polygon</span>
+                                <span class="tech-tag">Web3.js</span>
+                                <span class="tech-tag">IPFS</span>
+                                <span class="tech-tag">Truffle</span>
+                            </div>
+                        </div>
+                        
+                        <div class="detail-section">
+                            <div class="detail-title">📊 Evaluation Criteria:</div>
+                            <div class="detail-content">Smart contract efficiency, data immutability, user experience, scalability, and integration capabilities with existing systems.</div>
+                        </div>
+                    </div>
+                    
+                    <div class="difficulty-level">
+                        <span>Difficulty:</span>
+                        <div class="difficulty-bars">
+                            <div class="difficulty-bar filled"></div>
+                            <div class="difficulty-bar filled"></div>
+                            <div class="difficulty-bar filled"></div>
+                            <div class="difficulty-bar filled"></div>
+                            <div class="difficulty-bar filled"></div>
+                        </div>
+                        <span>Expert</span>
+                    </div>
+                    
+                    <div class="problem-footer">
+                        <div class="prize-amount">🏆 ₹6,000 Prize</div>
+                        <button class="choose-btn" onclick="chooseProblem('Transparent Supply Chain')">Choose This</button>
+                    </div>
+                </div>
+
+                <!-- Problem 5: Data Science -->
+                <div class="problem-card">
+                    <div class="category-badge">Data Science</div>
+                    <h3 class="problem-title">Urban Traffic Optimization</h3>
+                    <p class="problem-description">
+                        Analyze traffic patterns and develop predictive models to optimize urban traffic flow, 
+                        reduce congestion, and minimize environmental impact in smart cities.
+                    </p>
+                    
+                    <div class="problem-details">
+                        <div class="detail-section">
+                            <div class="detail-title">🎯 Objective:</div>
+                            <div class="detail-content">Use data science techniques to create intelligent traffic management solutions that improve urban mobility and reduce emissions.</div>
+                        </div>
+                        
+                        <div class="detail-section">
+                            <div class="detail-title">🔧 Suggested Tech Stack:</div>
+                            <div class="tech-stack">
+                                <span class="tech-tag">Python</span>
+                                <span class="tech-tag">Pandas</span>
+                                <span class="tech-tag">Scikit-learn</span>
+                                <span class="tech-tag">Matplotlib</span>
+                                <span class="tech-tag">Jupyter</span>
+                            </div>
+                        </div>
+                        
+                        <div class="detail-section">
+                            <div class="detail-title">📊 Evaluation Criteria:</div>
+                            <div class="detail-content">Model accuracy, data insights quality, visualization effectiveness, practical applicability, and performance optimization.</div>
+                        </div>
+                    </div>
+                    
+                    <div class="difficulty-level">
+                        <span>Difficulty:</span>
+                        <div class="difficulty-bars">
+                            <div class="difficulty-bar filled"></div>
+                            <div class="difficulty-bar filled"></div>
+                            <div class="difficulty-bar filled"></div>
+                            <div class="difficulty-bar"></div>
+                            <div class="difficulty-bar"></div>
+                        </div>
+                        <span>Medium</span>
+                    </div>
+                    
+                    <div class="problem-footer">
+                        <div class="prize-amount">🏆 ₹3,000 Prize</div>
+                        <button class="choose-btn" onclick="chooseProblem('Urban Traffic Optimization')">Choose This</button>
+                    </div>
+                </div>
+
+                <!-- Problem 6: Cybersecurity -->
+                <div class="problem-card">
+                    <div class="category-badge">Cybersecurity</div>
+                    <h3 class="problem-title">AI-Powered Threat Detection</h3>
+                    <p class="problem-description">
+                        Build an intelligent cybersecurity system that uses machine learning to detect and respond to 
+                        various types of cyber threats in real-time while minimizing false positives.
+                    </p>
+                    
+                    <div class="problem-details">
+                        <div class="detail-section">
+                            <div class="detail-title">🎯 Objective:</div>
+                            <div class="detail-content">Develop an advanced threat detection system that can identify and neutralize cyber attacks using AI-driven analysis and automated response mechanisms.</div>
+                        </div>
+                        
+                        <div class="detail-section">
+                            <div class="detail-title">🔧 Suggested Tech Stack:</div>
+                            <div class="tech-stack">
+                                <span class="tech-tag">Python</span>
+                                <span class="tech-tag">TensorFlow</span>
+                                <span class="tech-tag">Wireshark</span>
+                                <span class="tech-tag">ELK Stack</span>
+                                <span class="tech-tag">Docker</span>
+                            </div>
+                        </div>
+                        
+                        <div class="detail-section">
+                            <div class="detail-title">📊 Evaluation Criteria:</div>
+                            <div class="detail-content">Detection accuracy, response time, false positive rate, system performance, and adaptability to new threats.</div>
+                        </div>
+                    </div>
+                    
+                    <div class="difficulty-level">
+                        <span>Difficulty:</span>
+                        <div class="difficulty-bars">
+                            <div class="difficulty-bar filled"></div>
+                            <div class="difficulty-bar filled"></div>
+                            <div class="difficulty-bar filled"></div>
+                            <div class="difficulty-bar filled"></div>
+                            <div class="difficulty-bar filled"></div>
+                        </div>
+                        <span>Expert</span>
+                    </div>
+                    
+                    <div class="problem-footer">
+                        <div class="prize-amount">🏆 ₹5,500 Prize</div>
+                        <button class="choose-btn" onclick="chooseProblem('AI-Powered Threat Detection')">Choose This</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Rules Section -->
+        <div id="rules-section" style="display: none;">
+            <div class="rules-section">
+                <h2 class="rules-title">Rules & Guidelines</h2>
+                <div class="rules-grid">
+                    <div class="rule-item">
+                        <h4>🚀 Team Formation</h4>
+                        <p>Teams can have 2-4 members. Solo participation is allowed but not recommended. All team members must register individually.</p>
+                    </div>
+                    <div class="rule-item">
+                        <h4>💻 Development Requirements</h4>
+                        <p>All code must be written during the hackathon period. Pre-existing libraries and frameworks are allowed, but not pre-built solutions.</p>
+                    </div>
+                    <div class="rule-item">
+                        <h4>📝 Submission Guidelines</h4>
+                        <p>Submit your project via GitHub with README documentation, live demo link (if applicable), and a 3-minute presentation video.</p>
+                    </div>
+                    <div class="rule-item">
+                        <h4>🎯 Problem Statement</h4>
+                        <p>Each team must choose one problem statement. You cannot switch problems after the halfway point of the hackathon.</p>
+                    </div>
+                    <div class="rule-item">
+                        <h4>⚖️ Fair Play</h4>
+                        <p>Plagiarism or copying existing solutions will result in immediate disqualification. All work must be original.</p>
+                    </div>
+                    <div class="rule-item">
+                        <h4>🏆 Judging Criteria</h4>
+                        <p>Projects will be evaluated on innovation (25%), technical implementation (25%), user experience (25%), and business viability (25%).</p>
+                    </div>
+                    <div class="rule-item">
+                        <h4>📱 Presentation</h4>
+                        <p>Each team gets 5 minutes to present their solution followed by 3 minutes for Q&A with judges.</p>
+                    </div>
+                    <div class="rule-item">
+                        <h4>🎁 Prizes & Recognition</h4>
+                        <p>Winners will receive cash prizes, certificates, and opportunities for internships with our sponsor companies.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Timeline Section -->
+        <div id="timeline-section" style="display: none;">
+            <div class="timeline">
+                <h2 class="timeline-title">Event Timeline</h2>
+                <div class="timeline-item">
+                    <div class="timeline-time">Day 1 - 9:00 AM</div>
+                    <div>
+                        <strong>Opening Ceremony & Registration</strong><br>
+                        Welcome address, rules explanation, and final team registrations
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-time">Day 1 - 10:00 AM</div>
+                    <div>
+                        <strong>Problem Statement Release</strong><br>
+                        Detailed problem statements shared with all participants
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-time">Day 1 - 11:00 AM</div>
+                    <div>
+                        <strong>Hackathon Begins</strong><br>
+                        Teams start working on their chosen problem statements
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-time">Day 1 - 1:00 PM</div>
+                    <div>
+                        <strong>Lunch Break & Networking</strong><br>
+                        Participants can network and discuss ideas over lunch
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-time">Day 1 - 6:00 PM</div>
+                    <div>
+                        <strong>Mentor Sessions</strong><br>
+                        Industry experts available for guidance and technical support
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-time">Day 2 - 9:00 AM</div>
+                    <div>
+                        <strong>Progress Check-in</strong><br>
+                        Brief team updates and continued development work
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-time">Day 2 - 2:00 PM</div>
+                    <div>
+                        <strong>Submission Deadline</strong><br>
+                        Final project submissions must be completed by this time
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-time">Day 2 - 3:00 PM</div>
+                    <div>
+                        <strong>Project Presentations</strong><br>
+                        Teams present their solutions to judges and audience
+                    </div>
+                </div>

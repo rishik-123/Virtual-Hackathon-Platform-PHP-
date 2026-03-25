@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Project - Aura Coding</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Navigation */
+        nav {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: white;
+            text-decoration: none;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-item {
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .nav-item:hover, .nav-item.active {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background: white;
+            margin: 3px 0;
+            transition: 0.3s;
+        }
+
+        /* Main Content */
+        .main-content {
+            margin-top: 80px;
+            padding: 2rem 0;
+        }
+
+        .page-header {
+            text-align: center;
+            color: white;
+            margin-bottom: 3rem;
+        }
+
+        .page-header h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .page-header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        /* Project Container */
+        .project-container {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 2rem;
+            border-radius: 20px;
+            margin: 2rem 0;
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .project-form {
+            display: grid;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+            color: #fff;
+        }
+
+        .form-group input, 
+        .form-group textarea, 
+        .form-group select {
+            padding: 0.75rem;
+            border: none;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.9);
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus, 
+        .form-group textarea:focus, 
+        .form-group select:focus {
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.3);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            background: linear-gradient(45deg, #4ecdc4, #44a08d);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .btn-danger {
+            background: linear-gradient(45deg, #ff6b6b, #ee5a52);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(45deg, #6c5ce7, #a29bfe);
+        }
+
+        /* Project Display */
+        .project-display {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 2rem;
+            border-radius: 15px;
+            margin-top: 1rem;
+        }
+
+        .project-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .project-title {
+            font-size: 2rem;
+            color: #ffd700;
+            margin-bottom: 0.5rem;
+        }
+
+        .project-team {
+            font-size: 1.2rem;
+            color: #4ecdc4;
+        }
+
+        .project-actions {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .project-details {
+            display: grid;
+            gap: 1.5rem;
+        }
+
+        .detail-item {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 1rem;
+            border-radius: 10px;
+            border-left: 4px solid #ffd700;
+        }
+
+        .detail-label {
+            font-weight: bold;
+            color: #ffd700;
+            margin-bottom: 0.5rem;
+        }
+
+        .detail-content {
+            line-height: 1.6;
+        }
+
+        .detail-content a {
+            color: #4ecdc4;
+            text-decoration: none;
+        }
+
+        .detail-content a:hover {
+            text-decoration: underline;
+        }
+
+        /* Progress Tracker */
+        .progress-tracker {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 2rem;
+            border-radius: 20px;
+            margin: 2rem 0;
+            color: white;
+        }
+
+        .progress-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .progress-step {
+            text-align: center;
+            padding: 1rem;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .progress-step.completed {
+            background: linear-gradient(45deg, #4ecdc4, #44a08d);
+        }
+
+        .progress-step.current {
+            background: linear-gradient(45deg, #ffd700, #ffed4e);
+            color: #333;
+        }
+
+        .step-icon {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            .page-header h1 {
+                font-size: 2rem;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .project-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .project-actions {
+                width: 100%;
+            }
+
+            .progress-steps {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <i class="fas fa-code"></i> Aura Coding
+            </a>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-item">Home</a></li>
+                <li><a href="project.html" class="nav-item active">Your Project</a></li>
+                <li><a href="leaderboard.html" class="nav-item">Leaderboard</a></li>
+                <li><a href="problems.html" class="nav-item">Problem Statements</a></li>
+            </ul>
+            <div class="hamburger" onclick="toggleMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <div class="container">
+            <!-- Page Header -->
+            <div class="page-header">
+                <h1><i class="fas fa-project-diagram"></i> Your Project Dashboard</h1>
+                <p>Create, manage, and showcase your hackathon project</p>
+            </div>
+
+            <!-- Progress Tracker -->
+            <div class="progress-tracker">
+                <h3><i class="fas fa-tasks"></i> Project Progress</h3>
+                <div class="progress-steps">
+                    <div class="progress-step completed">
+                        <div class="step-icon"><i class="fas fa-user-plus"></i></div>
+                        <h4>Registration</h4>
+                        <p>Join hackathon</p>
+                    </div>
+                    <div class="progress-step current">
+                        <div class="step-icon"><i class="fas fa-laptop-code"></i></div>
+                        <h4>Project Setup</h4>
+                        <p>Create project details</p>
+                    </div>
+                    <div class="progress-step">
+                        <div class="step-icon"><i class="fas fa-code"></i></div>
+                        <h4>Development</h4>
+                        <p>Build your solution</p>
+                    </div>
+                    <div class="progress-step">
+                        <div class="step-icon"><i class="fas fa-upload"></i></div>
+                        <h4>Submission</h4>
+                        <p>Submit final project</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project Form -->
+            <div class="project-container">
+                <h3><i class="fas fa-edit"></i> Create/Edit Your Project</h3>
+                <form class="project-form" onsubmit="saveProject(event)">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="projectName"><i class="fas fa-rocket"></i> Project Name</label>
+                            <input type="text" id="projectName" placeholder="Enter your awesome project name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="teamName"><i class="fas fa-users"></i> Team Name</label>
+                            <input type="text" id="teamName" placeholder="Your team name" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="description"><i class="fas fa-file-alt"></i> Project Description</label>
+                        <textarea id="description" rows="4" placeholder="Describe your innovative solution and its impact..." required></textarea>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="category"><i class="fas fa-tag"></i> Project Category</label>
+                            <select id="category" required>
+                                <option value="">Select Category</option>
+                                <option value="healthcare">Healthcare Innovation</option>
+                                <option value="sustainability">Sustainability</option>
+                                <option value="education">Education Technology</option>
+                                <option value="smart-city">Smart City Solutions</option>
+                                <option value="fintech">Financial Technology</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="techStack"><i class="fas fa-cogs"></i> Technology Stack</label>
+                            <input type="text" id="techStack" placeholder="React, Node.js, MongoDB, Python, etc." required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="githubLink"><i class="fab fa-github"></i> GitHub Repository</label>
+                            <input type="url" id="githubLink" placeholder="https://github.com/yourrepo" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="demoLink"><i class="fas fa-external-link-alt"></i> Live Demo URL (Optional)</label>
+                            <input type="url" id="demoLink" placeholder="https://your-demo.com">
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="btn">
+                        <i class="fas fa-save"></i> Save Project
+                    </button>
+                </form>
+            </div>
+
+            <!-- Saved Project Display -->
+            <div id="savedProject" class="project-container" style="display: none;">
+                <h3><i class="fas fa-trophy"></i> Your Current Project</h3>
+                <div id="projectDisplay" class="project-display"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleMenu() {
+            const navMenu = document.querySelector('.nav-menu');
+            navMenu.style.display = navMenu.style.display === 'flex' ? 'none' : 'flex';
+        }
+
+        function saveProject(event) {
+            event.preventDefault();
+            
+            const projectData = {
+                name: document.getElementById('projectName').value,
+                team: document.getElementById('teamName').value,
+                description: document.getElementById('description').value,
+                category: document.getElementById('category').value,
+                techStack: document.getElementById('techStack').value,
+                github: document.getElementById('githubLink').value,
+                demo: document.getElementById('demoLink').value
+            };
+            
+            // Display saved project
+            const projectDisplay = document.getElementById('projectDisplay');
+            projectDisplay.innerHTML = `
+                <div class="project-header">
+                    <div>
+                        <h2 class="project-title"><i class="fas fa-rocket"></i> ${projectData.name}</h2>
+                        <p class="project-team"><i class="fas fa-users"></i> ${projectData.team}</p>
+                    </div>
+                    <div class="project-actions">
+                        <button class="btn btn-secondary" onclick="editProject()">
+                            <i class="fas fa-edit"></i> Edit
+                        </button>
+                        <button class="btn btn-danger" onclick="deleteProject()">
+                            <i class="fas fa-trash"></i> Delete
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="project-details">
+                    <div class="detail-item">
+                        <div class="detail-label"><i class="fas fa-tag"></i> Category</div>
+                        <div class="detail-content">${getCategoryName(projectData.category)}</div>
+                    </div>
+                    
+                    <div class="detail-item">
+                        <div class="detail-label"><i class="fas fa-file-alt"></i> Description</div>
+                        <div class="detail-content">${projectData.description}</div>
+                    </div>
+                    
+                    <div class="detail-item">
+                        <div class="detail-label"><i class="fas fa-cogs"></i> Technology Stack</div>
+                        <div class="detail-content">${projectData.techStack}</div>
+                    </div>
+                    
+                    <div class="detail-item">
+                        <div class="detail-label"><i class="fab fa-github"></i> Repository</div>
+                        <div class="detail-content">
+                            <a href="${projectData.github}" target="_blank">${projectData.github}</a>
+                        </div>
+                    </div>
+                    
+                    ${projectData.demo ? `
+                    <div class="detail-item">
+                        <div class="detail-label"><i class="fas fa-external-link-alt"></i> Live

@@ -1,0 +1,11 @@
+1
+00:00:00,500 --> 00:00:04,200
+Welcome to this chapter on building distributed applications with VidyāStudio AI.
+
+2
+00:00:06,000 --> 00:00:11,500
+Today we will, um, actually explore how real-time computer vision guides the presenter.
+
+3
+00:00:13,000 --> 00:00:18,199
+Like you know, proper framing and lighting eliminates post-production editing completely.

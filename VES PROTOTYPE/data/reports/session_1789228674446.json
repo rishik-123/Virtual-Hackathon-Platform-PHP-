@@ -1,0 +1,185 @@
+{
+  "session_id": "session_1789228674446",
+  "created_at": "2026-09-12T15:57:54.993999",
+  "duration_sec": 24.0,
+  "video_filename": "session_1789228674446.webm",
+  "overall_score": 65,
+  "video_score": 85,
+  "audio_score": 43,
+  "presentation_score": 62,
+  "framing_score": 87,
+  "lighting_score": 92,
+  "gaze_score": 82,
+  "posture_score": 71,
+  "background_score": 76,
+  "speaking_pace": {
+    "wpm": 88,
+    "classification": "Slow",
+    "total_duration_sec": 24.0,
+    "speaking_duration_sec": 14.4
+  },
+  "filler_stats": {
+    "total_words": 35,
+    "filler_count": 4,
+    "filler_rate_percent": 11.4,
+    "frequent_fillers": {
+      "um": 1,
+      "actually": 1,
+      "like": 1,
+      "you know": 1
+    }
+  },
+  "silence_events": [
+    {
+      "start_sec": 4.2,
+      "end_sec": 6.0,
+      "duration_sec": 1.8,
+      "formatted_interval": "00:04 - 00:06"
+    },
+    {
+      "start_sec": 11.5,
+      "end_sec": 13.0,
+      "duration_sec": 1.5,
+      "formatted_interval": "00:11 - 00:13"
+    },
+    {
+      "start_sec": 18.2,
+      "end_sec": 24.0,
+      "duration_sec": 5.8,
+      "formatted_interval": "00:18 - 00:24"
+    }
+  ],
+  "timeline": [
+    {
+      "timestamp_sec": 4.2,
+      "timestamp_formatted": "00:04",
+      "category": "PAUSE",
+      "severity": "INFO",
+      "title": "Long Pause Detected",
+      "description": "Silent interval lasting 1.8 seconds."
+    },
+    {
+      "timestamp_sec": 11.5,
+      "timestamp_formatted": "00:11",
+      "category": "PAUSE",
+      "severity": "INFO",
+      "title": "Long Pause Detected",
+      "description": "Silent interval lasting 1.5 seconds."
+    },
+    {
+      "timestamp_sec": 13.0,
+      "timestamp_formatted": "00:13",
+      "category": "FRAMING",
+      "severity": "WARNING",
+      "title": "You are sitting too far from the camera. Move slightly closer.",
+      "description": "Recorded at studio elapsed timestamp 00:13"
+    },
+    {
+      "timestamp_sec": 14.0,
+      "timestamp_formatted": "00:14",
+      "category": "FRAMING",
+      "severity": "WARNING",
+      "title": "You are sitting too far from the camera. Move slightly closer.",
+      "description": "Recorded at studio elapsed timestamp 00:14"
+    },
+    {
+      "timestamp_sec": 14.0,
+      "timestamp_formatted": "00:14",
+      "category": "FRAMING",
+      "severity": "WARNING",
+      "title": "You are sitting too far from the camera. Move slightly closer.",
+      "description": "Recorded at studio elapsed timestamp 00:14"
+    },
+    {
+      "timestamp_sec": 15.0,
+      "timestamp_formatted": "00:15",
+      "category": "FRAMING",
+      "severity": "WARNING",
+      "title": "You are sitting too far from the camera. Move slightly closer.",
+      "description": "Recorded at studio elapsed timestamp 00:15"
+    },
+    {
+      "timestamp_sec": 16.0,
+      "timestamp_formatted": "00:16",
+      "category": "FRAMING",
+      "severity": "WARNING",
+      "title": "You are sitting too far from the camera. Move slightly closer.",
+      "description": "Recorded at studio elapsed timestamp 00:16"
+    },
+    {
+      "timestamp_sec": 17.0,
+      "timestamp_formatted": "00:17",
+      "category": "FRAMING",
+      "severity": "WARNING",
+      "title": "You are sitting too far from the camera. Move slightly closer.",
+      "description": "Recorded at studio elapsed timestamp 00:17"
+    },
+    {
+      "timestamp_sec": 18.0,
+      "timestamp_formatted": "00:18",
+      "category": "FRAMING",
+      "severity": "WARNING",
+      "title": "You are sitting too far from the camera. Move slightly closer.",
+      "description": "Recorded at studio elapsed timestamp 00:18"
+    },
+    {
+      "timestamp_sec": 18.2,
+      "timestamp_formatted": "00:18",
+      "category": "PAUSE",
+      "severity": "WARNING",
+      "title": "Long Pause Detected",
+      "description": "Silent interval lasting 5.8 seconds."
+    },
+    {
+      "timestamp_sec": 19.0,
+      "timestamp_formatted": "00:19",
+      "category": "FRAMING",
+      "severity": "WARNING",
+      "title": "You are sitting too far from the camera. Move slightly closer.",
+      "description": "Recorded at studio elapsed timestamp 00:19"
+    }
+  ],
+  "transcript": [
+    {
+      "id": 1,
+      "start_sec": 0.5,
+      "end_sec": 4.2,
+      "text": "Welcome to this chapter on building distributed applications with VidyāStudio AI.",
+      "filler_words": []
+    },
+    {
+      "id": 2,
+      "start_sec": 6.0,
+      "end_sec": 11.5,
+      "text": "Today we will, um, actually explore how real-time computer vision guides the presenter.",
+      "filler_words": [
+        "um",
+        "actually"
+      ]
+    },
+    {
+      "id": 3,
+      "start_sec": 13.0,
+      "end_sec": 18.2,
+      "text": "Like you know, proper framing and lighting eliminates post-production editing completely.",
+      "filler_words": [
+        "like",
+        "you know"
+      ]
+    }
+  ],
+  "full_transcript_text": "Welcome to this chapter on building distributed applications with VidyāStudio AI. Today we will, um, actually explore how real-time computer vision guides the presenter. Like you know, proper framing and lighting eliminates post-production editing completely.",
+  "summary_what_went_well": [
+    "Maintained consistent professional camera framing throughout.",
+    "Face illumination remained clear with minimal shadow falloff."
+  ],
+  "summary_what_to_improve": [
+    "Elevated filler word usage detected (4 instances, 11.4% rate).",
+    "Speaking tempo was deliberate/slow (88 WPM)."
+  ],
+  "actionable_recommendations": [
+    "Be mindful of frequent crutch words: 'um' (1), 'actually' (1), 'like' (1). Replace them with purposeful pauses.",
+    "Increase dynamic vocal inflection to keep the audience energized."
+  ],
+  "presentation_summary": "The author delivered a 0m 24s presentation at 88 WPM (Slow). Overall studio score achieved 65/100 with 4 detected filler instances."
+}

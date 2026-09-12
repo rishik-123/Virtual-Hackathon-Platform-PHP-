@@ -1,0 +1,75 @@
+{
+  "session_id": "test-session-123",
+  "created_at": "2026-09-12T15:13:50.162852",
+  "duration_sec": 30.0,
+  "video_filename": "test.webm",
+  "overall_score": 89,
+  "video_score": 88,
+  "audio_score": 90,
+  "presentation_score": 90,
+  "framing_score": 92,
+  "lighting_score": 84,
+  "gaze_score": 88,
+  "posture_score": 90,
+  "background_score": 88,
+  "speaking_pace": {
+    "wpm": 16,
+    "classification": "Slow",
+    "total_duration_sec": 30.0,
+    "speaking_duration_sec": 4.0
+  },
+  "filler_stats": {
+    "total_words": 8,
+    "filler_count": 0,
+    "filler_rate_percent": 0.0,
+    "frequent_fillers": {}
+  },
+  "silence_events": [
+    {
+      "start_sec": 4.0,
+      "end_sec": 30.0,
+      "duration_sec": 26.0,
+      "formatted_interval": "00:04 - 00:30"
+    }
+  ],
+  "timeline": [
+    {
+      "timestamp_sec": 4.0,
+      "timestamp_formatted": "00:04",
+      "category": "PAUSE",
+      "severity": "WARNING",
+      "title": "Long Pause Detected",
+      "description": "Silent interval lasting 26.0 seconds."
+    },
+    {
+      "timestamp_sec": 5.0,
+      "timestamp_formatted": "00:05",
+      "category": "LIGHTING",
+      "severity": "INFO",
+      "title": "Dim light",
+      "description": "Front light low"
+    }
+  ],
+  "transcript": [
+    {
+      "id": 1,
+      "start_sec": 0.0,
+      "end_sec": 4.0,
+      "text": "Good morning readers today we cover page 10.",
+      "filler_words": []
+    }
+  ],
+  "full_transcript_text": "Good morning readers today we cover page 10.",
+  "summary_what_went_well": [
+    "Maintained consistent professional camera framing throughout.",
+    "Face illumination remained clear with minimal shadow falloff.",
+    "Clean speech articulation with low filler word frequency (0.0%)."
+  ],
+  "summary_what_to_improve": [
+    "Speaking tempo was deliberate/slow (16 WPM)."
+  ],
+  "actionable_recommendations": [
+    "Increase dynamic vocal inflection to keep the audience energized."
+  ],
+  "presentation_summary": "The author delivered a 0m 30s presentation at 16 WPM (Slow). Overall studio score achieved 89/100 with 0 detected filler instances."
+}

@@ -1,0 +1,219 @@
+{
+  "session_id": "session_1789228499442",
+  "created_at": "2026-09-12T15:55:00.422056",
+  "duration_sec": 11.0,
+  "video_filename": "session_1789228499442.webm",
+  "overall_score": 65,
+  "video_score": 88,
+  "audio_score": 40,
+  "presentation_score": 62,
+  "framing_score": 87,
+  "lighting_score": 92,
+  "gaze_score": 81,
+  "posture_score": 92,
+  "background_score": 76,
+  "speaking_pace": {
+    "wpm": 191,
+    "classification": "Fast",
+    "total_duration_sec": 11.0,
+    "speaking_duration_sec": 14.4
+  },
+  "filler_stats": {
+    "total_words": 35,
+    "filler_count": 4,
+    "filler_rate_percent": 11.4,
+    "frequent_fillers": {
+      "um": 1,
+      "actually": 1,
+      "like": 1,
+      "you know": 1
+    }
+  },
+  "silence_events": [
+    {
+      "start_sec": 4.2,
+      "end_sec": 6.0,
+      "duration_sec": 1.8,
+      "formatted_interval": "00:04 - 00:06"
+    },
+    {
+      "start_sec": 11.5,
+      "end_sec": 13.0,
+      "duration_sec": 1.5,
+      "formatted_interval": "00:11 - 00:13"
+    }
+  ],
+  "timeline": [
+    {
+      "timestamp_sec": 0.0,
+      "timestamp_formatted": "00:00",
+      "category": "FRAMING",
+      "severity": "WARNING",
+      "title": "You are sitting too low in the frame. Raise your seat or tilt camera down.",
+      "description": "Recorded at studio elapsed timestamp 00:00"
+    },
+    {
+      "timestamp_sec": 0.0,
+      "timestamp_formatted": "00:00",
+      "category": "FRAMING",
+      "severity": "WARNING",
+      "title": "You are sitting too low in the frame. Raise your seat or tilt camera down.",
+      "description": "Recorded at studio elapsed timestamp 00:00"
+    },
+    {
+      "timestamp_sec": 0.0,
+      "timestamp_formatted": "00:00",
+      "category": "FRAMING",
+      "severity": "WARNING",
+      "title": "You are sitting too low in the frame. Raise your seat or tilt camera down.",
+      "description": "Recorded at studio elapsed timestamp 00:00"
+    },
+    {
+      "timestamp_sec": 1.0,
+      "timestamp_formatted": "00:01",
+      "category": "FRAMING",
+      "severity": "WARNING",
+      "title": "You are sitting too low in the frame. Raise your seat or tilt camera down.",
+      "description": "Recorded at studio elapsed timestamp 00:01"
+    },
+    {
+      "timestamp_sec": 1.0,
+      "timestamp_formatted": "00:01",
+      "category": "FRAMING",
+      "severity": "WARNING",
+      "title": "You are sitting too low in the frame. Raise your seat or tilt camera down.",
+      "description": "Recorded at studio elapsed timestamp 00:01"
+    },
+    {
+      "timestamp_sec": 1.0,
+      "timestamp_formatted": "00:01",
+      "category": "FRAMING",
+      "severity": "WARNING",
+      "title": "You are sitting too low in the frame. Raise your seat or tilt camera down.",
+      "description": "Recorded at studio elapsed timestamp 00:01"
+    },
+    {
+      "timestamp_sec": 2.0,
+      "timestamp_formatted": "00:02",
+      "category": "FRAMING",
+      "severity": "WARNING",
+      "title": "You are sitting too low in the frame. Raise your seat or tilt camera down.",
+      "description": "Recorded at studio elapsed timestamp 00:02"
+    },
+    {
+      "timestamp_sec": 2.0,
+      "timestamp_formatted": "00:02",
+      "category": "FRAMING",
+      "severity": "WARNING",
+      "title": "You are sitting too low in the frame. Raise your seat or tilt camera down.",
+      "description": "Recorded at studio elapsed timestamp 00:02"
+    },
+    {
+      "timestamp_sec": 3.0,
+      "timestamp_formatted": "00:03",
+      "category": "FRAMING",
+      "severity": "WARNING",
+      "title": "You are sitting too low in the frame. Raise your seat or tilt camera down.",
+      "description": "Recorded at studio elapsed timestamp 00:03"
+    },
+    {
+      "timestamp_sec": 3.0,
+      "timestamp_formatted": "00:03",
+      "category": "FRAMING",
+      "severity": "WARNING",
+      "title": "You are sitting too low in the frame. Raise your seat or tilt camera down.",
+      "description": "Recorded at studio elapsed timestamp 00:03"
+    },
+    {
+      "timestamp_sec": 3.0,
+      "timestamp_formatted": "00:03",
+      "category": "FRAMING",
+      "severity": "WARNING",
+      "title": "You are sitting too low in the frame. Raise your seat or tilt camera down.",
+      "description": "Recorded at studio elapsed timestamp 00:03"
+    },
+    {
+      "timestamp_sec": 4.0,
+      "timestamp_formatted": "00:04",
+      "category": "FRAMING",
+      "severity": "WARNING",
+      "title": "You are sitting too low in the frame. Raise your seat or tilt camera down.",
+      "description": "Recorded at studio elapsed timestamp 00:04"
+    },
+    {
+      "timestamp_sec": 4.2,
+      "timestamp_formatted": "00:04",
+      "category": "PAUSE",
+      "severity": "INFO",
+      "title": "Long Pause Detected",
+      "description": "Silent interval lasting 1.8 seconds."
+    },
+    {
+      "timestamp_sec": 7.0,
+      "timestamp_formatted": "00:07",
+      "category": "FRAMING",
+      "severity": "WARNING",
+      "title": "You are sitting too far from the camera. Move slightly closer.",
+      "description": "Recorded at studio elapsed timestamp 00:07"
+    },
+    {
+      "timestamp_sec": 8.0,
+      "timestamp_formatted": "00:08",
+      "category": "FRAMING",
+      "severity": "WARNING",
+      "title": "You are sitting too far from the camera. Move slightly closer.",
+      "description": "Recorded at studio elapsed timestamp 00:08"
+    },
+    {
+      "timestamp_sec": 11.5,
+      "timestamp_formatted": "00:11",
+      "category": "PAUSE",
+      "severity": "INFO",
+      "title": "Long Pause Detected",
+      "description": "Silent interval lasting 1.5 seconds."
+    }
+  ],
+  "transcript": [
+    {
+      "id": 1,
+      "start_sec": 0.5,
+      "end_sec": 4.2,
+      "text": "Welcome to this chapter on building distributed applications with VidyāStudio AI.",
+      "filler_words": []
+    },
+    {
+      "id": 2,
+      "start_sec": 6.0,
+      "end_sec": 11.5,
+      "text": "Today we will, um, actually explore how real-time computer vision guides the presenter.",
+      "filler_words": [
+        "um",
+        "actually"
+      ]
+    },
+    {
+      "id": 3,
+      "start_sec": 13.0,
+      "end_sec": 18.2,
+      "text": "Like you know, proper framing and lighting eliminates post-production editing completely.",
+      "filler_words": [
+        "like",
+        "you know"
+      ]
+    }
+  ],
+  "full_transcript_text": "Welcome to this chapter on building distributed applications with VidyāStudio AI. Today we will, um, actually explore how real-time computer vision guides the presenter. Like you know, proper framing and lighting eliminates post-production editing completely.",
+  "summary_what_went_well": [
+    "Maintained consistent professional camera framing throughout.",
+    "Face illumination remained clear with minimal shadow falloff."
+  ],
+  "summary_what_to_improve": [
+    "Elevated filler word usage detected (4 instances, 11.4% rate).",
+    "Speaking tempo was rapid (191 WPM)."
+  ],
+  "actionable_recommendations": [
+    "Be mindful of frequent crutch words: 'um' (1), 'actually' (1), 'like' (1). Replace them with purposeful pauses.",
+    "Pace your explanations slightly slower to enhance listener retention."
+  ],
+  "presentation_summary": "The author delivered a 0m 11s presentation at 191 WPM (Fast). Overall studio score achieved 65/100 with 4 detected filler instances."
+}
